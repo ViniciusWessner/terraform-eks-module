@@ -5,8 +5,9 @@ terraform {
       version = "5.80.0"
     }
   }
-}
-
-provider "aws" {
-  region = "us-east-1"
+  backend "s3" {
+    bucket = "comunidadedevops"
+    key    = "dev/terraform.tfstate"
+    region = "us-east-1"
+  }
 }
