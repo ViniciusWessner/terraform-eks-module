@@ -6,7 +6,7 @@ resource "aws_vpc" "eks_vpc" {
   tags = merge( #faz o merge das tags centalizadas + tag name
     local.tags,
     {
-      Name = "comunidadedevops-vpc"
+      Name = "${var.project_name}-vpc"
     }
   )
 }
