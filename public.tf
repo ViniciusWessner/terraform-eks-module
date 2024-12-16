@@ -4,10 +4,13 @@ resource "aws_subnet" "eks_subnet_public_1a" {
   availability_zone       = "${data.aws_region.current.name}a"
   map_public_ip_on_launch = true
 
-  tags = {
-    Name                     = "comunidadedevops-subnet-1a",
-    "kubernetes.io/role/elb" = "1" # Tag obrigatória EKS public
-  }
+  tags = merge( #faz o merge das tags centalizadas + tag name
+    local.tags,
+    {
+      Name                     = "comunidadedevops-subnet-1a",
+      "kubernetes.io/role/elb" = "1" # Tag obrigatória EKS public
+    }
+  )
 }
 
 resource "aws_subnet" "eks_subnet_public_1b" {
@@ -17,8 +20,12 @@ resource "aws_subnet" "eks_subnet_public_1b" {
   map_public_ip_on_launch = true
 
 
-  tags = {
-    Name                     = "comunidadedevops-subnet-1b",
-    "kubernetes.io/role/elb" = "1" # Tag obrigatória EKS public
-  }
+  tags = merge( #faz o merge das tags centalizadas + tag name
+    local.tags,
+    {
+      Name                     = "comunidadedevops-subnet-1b",
+      "kubernetes.io/role/elb" = "1" # Tag obrigatória EKS public
+    }
+  )
+
 }

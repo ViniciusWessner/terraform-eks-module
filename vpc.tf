@@ -3,7 +3,10 @@ resource "aws_vpc" "eks_vpc" {
   cidr_block           = var.cidr_block
   enable_dns_support   = true
   enable_dns_hostnames = true
-  tags = {
-    Name = "Comunidadedevops-vpc"
-  }
+  tags = merge( #faz o merge das tags centalizadas + tag name
+    local.tags,
+    {
+      Name = "comunidadedevops-vpc"
+    }
+  )
 }
