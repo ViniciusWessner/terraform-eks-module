@@ -7,7 +7,7 @@ resource "aws_subnet" "eks_subnet_public_1a" {
   tags = merge( #faz o merge das tags centalizadas + tag name
     local.tags,
     {
-      Name                     = "comunidadedevops-subnet-1a",
+      Name                     = "comunidadedevops-pub-subnet-1a",
       "kubernetes.io/role/elb" = "1" # Tag obrigatória EKS public
     }
   )
@@ -23,7 +23,7 @@ resource "aws_subnet" "eks_subnet_public_1b" {
   tags = merge( #faz o merge das tags centalizadas + tag name
     local.tags,
     {
-      Name                     = "comunidadedevops-subnet-1b",
+      Name                     = "comunidadedevops-pub-subnet-1b",
       "kubernetes.io/role/elb" = "1" # Tag obrigatória EKS public
     }
   )
