@@ -16,7 +16,6 @@ resource "aws_route_table" "eks_public_route_table" {
     gateway_id = aws_internet_gateway.eks-gw.id
   }
 
-
   tags = merge( #faz o merge das tags centalizadas + tag name
     local.tags,
     {
