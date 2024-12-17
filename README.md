@@ -1,5 +1,9 @@
 # terraform-eks
 
+Entanda melhor a arquitetura do projeto que estou criando, a ideia inicial eh realizar a criacao de toda uma infraestrutura diretamente no terraform
+
+<img src="/assets/arquitetura_do_projeto.png" alt="Arquitetura do projeto"">
+
 Para facilitar, podemos criar alguns hooks utilizando o pre-commit que podera nos ajudar em relacao a isso, achei muito interessante utilizar para deixar o codigo mais bonitinho e bem identado, trouxe abaixo a configuracao que estou usando neste projeto
 
 ``` YAML
