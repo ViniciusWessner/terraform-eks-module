@@ -4,7 +4,7 @@ resource "aws_subnet" "eks_subnet_private_1a" {
   availability_zone = "${data.aws_region.current.name}a"
 
   tags = merge( #faz o merge das tags centalizadas + tag name
-    local.tags,
+    var.tags,
     {
       Name                              = "${var.project_name}-priv-subnet-1a",
       "kubernetes.io/role/internal-elb" = "1" # Tag obrigatória EKS public
@@ -19,7 +19,7 @@ resource "aws_subnet" "eks_subnet_private_1b" {
 
 
   tags = merge( #faz o merge das tags centalizadas + tag name
-    local.tags,
+    var.tags,
     {
       Name                              = "${var.project_name}-priv-subnet-1b",
       "kubernetes.io/role/internal-elb" = "1" # Tag obrigatória EKS public

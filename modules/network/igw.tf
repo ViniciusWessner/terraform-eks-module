@@ -1,7 +1,7 @@
 resource "aws_internet_gateway" "eks-gw" {
   vpc_id = aws_vpc.eks_vpc.id
   tags = merge( #faz o merge das tags centalizadas + tag name
-    local.tags,
+    var.tags,
     {
       Name = "${var.project_name}-igw",
     }
@@ -17,7 +17,7 @@ resource "aws_route_table" "eks_public_route_table" {
   }
 
   tags = merge( #faz o merge das tags centalizadas + tag name
-    local.tags,
+    var.tags,
     {
       Name = "${var.project_name}-pub-route-table",
     }
