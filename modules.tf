@@ -13,8 +13,12 @@ module "eks_cluster" {
   public_subnet_1b = module.eks_network.subnet-pub-1b
 }
 
-module "managed_node_group" {
-  source       = "./modules/managed-node-group"
-  project_name = var.project_name
-  tags         = local.tags
+// A utilizacao do modulo managed node grou ela possui dependencia dos modulos de cluster e network
+module "eks_managed_node_group" {
+  source            = "./modules/managed-node-group"
+  project_name      = var.project_name
+  tags              = local.tags
+  cluster_name      = module.eks_cluster.cluster_name //dependencia modulo de cluster (pega output)
+  subnet_private_1a = module.eks_network.subnet-priv-1a
+  subnet_private_1b = module.eks_network.subnet-priv-1b
 }
