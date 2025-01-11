@@ -4,7 +4,7 @@ resource "aws_iam_policy" "eks_controller_policy" {
   tags = merge( #faz o merge das tags centalizadas + tag name
     var.tags,
     {
-      Name                              = "${var.project_name}-aws-load-balancer-controller",
+      Name = "${var.project_name}-aws-load-balancer-controller",
     }
   )
 }
