@@ -22,3 +22,9 @@ module "eks_managed_node_group" {
   subnet_private_1a = module.eks_network.subnet-priv-1a
   subnet_private_1b = module.eks_network.subnet-priv-1b
 }
+
+module "eks_controller_policy" {
+  source       = "./modules/aws-load-balancer-controller"
+  project_name = var.project_name
+  tags         = local.tags
+}
