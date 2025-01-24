@@ -2,7 +2,7 @@
 
 Entanda melhor a arquitetura do projeto que estou criando, a ideia inicial eh realizar a criacao de toda uma infraestrutura diretamente no terraform
 
-<img src="https://github.com/ViniciusWessner/terraform-eks/blob/main/assets/arquitetura_do_projeto.png?raw=true" alt="Menu" width="600">
+<img src="https://github.com/ViniciusWessner/terraform-eks/blob/main/assets/arquitetura_do_projeto.png?raw=true" alt="Menu" width="800">
 
 Para facilitar, podemos criar alguns hooks utilizando o pre-commit que podera nos ajudar em relacao a isso, achei muito interessante utilizar para deixar o codigo mais bonitinho e bem identado, trouxe abaixo a configuracao que estou usando neste projeto
 
