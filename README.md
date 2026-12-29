@@ -1,10 +1,24 @@
 # terraform-eks
 
-Entanda melhor a arquitetura do projeto que estou criando, a ideia inicial eh realizar a criacao de toda uma infraestrutura diretamente no terraform
+A proposta deste projeto é provisionar e gerenciar toda a infraestrutura necessária para executar um cluster Amazon EKS na AWS, utilizando o Terraform como ferramenta principal de Infrastructure as Code (IaC).
+
+A ideia é manter todos os componentes da infraestrutura definidos em código, seguindo uma arquitetura modular que facilite a organização, manutenção e evolução do projeto.
+
+## Arquitetura do Projeto
+Abaixo, temos uma representação da arquitetura que estamos desenvolvendo, contemplando os principais componentes necessários para a criação e gerenciamento do ambiente EKS.
 
 <img src="https://github.com/ViniciusWessner/terraform-eks/blob/main/assets/arquitetura_do_projeto.png?raw=true" alt="Menu" width="800">
 
-Para facilitar, podemos criar alguns hooks utilizando o pre-commit que podera nos ajudar em relacao a isso, achei muito interessante utilizar para deixar o codigo mais bonitinho e bem identado, trouxe abaixo a configuracao que estou usando neste projeto
+## Padronização e validação do código
+
+Para facilitar o desenvolvimento e manter uma padronização entre os arquivos Terraform, podemos utilizar alguns hooks com o pre-commit.
+
+Essa ferramenta permite automatizar algumas verificações antes de cada commit, ajudando a manter o código organizado, bem formatado e com validações básicas.
+
+Neste projeto, estou utilizando o repositório pre-commit-terraform, que disponibiliza diversos hooks específicos para trabalhar com Terraform.
+
+A configuração utilizada inicialmente é a seguinte:
+
 
 ``` YAML
 repos:
